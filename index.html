@@ -865,6 +865,16 @@ html.touring .bubble{z-index:2100}
 .pf-go{display:block;width:100%;margin-top:10px;height:42px;border:0;border-radius:999px;background:#2a7f6f;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}.pf-go:disabled{opacity:.4;cursor:default}
 .pf-skip{display:block;width:100%;margin-top:4px;padding:8px;border:0;background:none;color:#1d3b36;font:inherit;opacity:.75;cursor:pointer}
 .pfrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 0;font-size:.85rem}.pfrow b{font-weight:700}
+#mt{position:fixed;inset:0;z-index:94;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(16,34,26,0);transition:background .5s}
+#mt.hidden{display:none}#mt.in{background:rgba(16,34,26,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.mt-card{position:relative;width:100%;max-width:440px;max-height:100%;overflow:auto;background:#fff;color:#1d3b36;border-radius:22px;padding:16px 14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.3);transform:translateY(90px);opacity:0;transition:transform .4s ease-in,opacity .35s ease-in;-webkit-overflow-scrolling:touch}
+#mt.in .mt-card{transform:none;opacity:1;transition:transform 1s cubic-bezier(.16,.84,.3,1),opacity .8s ease-out}
+.mt-x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(29,59,54,.1);color:#1d3b36;font-size:15px;line-height:30px;padding:0;cursor:pointer}
+.mt-h{font-weight:800;font-size:1.2rem;margin:0 0 10px;padding-right:34px}
+.mt-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.mt-t div:nth-child(3){grid-column:1/-1}.mt-t div{background:#eaf5f2;border-radius:14px;padding:8px 10px}.mt-t b{display:block;font-size:1.25rem;line-height:1.2}.mt-t span{font-size:.76rem;opacity:.75}
+.mt-c{margin:14px 0 0}.mt-c h3{font-size:.98rem;margin:0 0 1px}.mt-c p{font-size:.82rem;margin:0 0 4px;opacity:.78}.mt-c svg{display:block;width:100%;height:auto}
+.mt-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;margin:2px 0 2px}.mt-lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}.mt-n{margin:6px 0 0!important;font-size:.88rem!important;opacity:1!important}.mt-e{padding:14px 4px;font-size:.95rem;opacity:.85}
+.w-mt{order:2;position:relative;z-index:3;display:block;margin:-4px auto 12px;padding:10px 22px;border-radius:999px;border:1.5px solid #2a7f6f;background:rgba(255,255,255,.85);color:#1d3b36;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
 #pr{position:fixed;inset:0;z-index:92;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(16,34,26,0);transition:background .5s}
 #pr.hidden{display:none}
 #pr.in{background:rgba(16,34,26,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -1064,6 +1074,7 @@ html.touring .bubble{z-index:2100}
     <div class="w-by"><div class="w-av" id="w-av" aria-hidden="true"></div><p class="w-a" id="w-a"></p></div>
     <div class="w-name hidden" id="w-name"><label for="w-nm">Vad heter du i förnamn?</label><div class="w-nmrow"><input id="w-nm" type="text" maxlength="16" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Ditt förnamn"><button id="w-nmok" type="button" disabled>OK</button></div></div>
     <button class="go" id="w-go" type="button"><div class="w-pet" id="w-pet" aria-hidden="true"></div><span class="fbg" aria-hidden="true"></span>Kom igång<span class="w-kc" id="w-kc" hidden><span class="wk-l">Förbränt</span><span class="wk-v"><span id="wk-n">0</span> <small>kcal</small></span></span></button>
+    <button class="w-mt" id="w-mt" type="button">Min träning</button>
   </section>
 
   <div id="hist" class="hidden" role="dialog" aria-modal="true" aria-label="Träningshistorik"><div class="hist-in"><div class="hist-top"><h2>Träningshistorik</h2><button id="hist-x" type="button" aria-label="Stäng">×</button></div><div id="hist-body"></div></div></div>
@@ -1077,7 +1088,7 @@ html.touring .bubble{z-index:2100}
     <div class="seg lvl" id="seg" role="group" aria-label="Belastning"><button type="button" data-l="0">Lätt</button><button type="button" data-l="1">Medel</button><button type="button" data-l="2">Hårt</button></div>
     <div class="bar" id="bar"></div>
     <div class="pfrow"><span><b>Din grundprofil:</b> <span id="pf-cur"></span></span><button class="rsb" id="pf-edit" type="button">Ändra</button></div>
-    <div class="ldrow"><div class="ldinfo" id="ld-sub"></div><button class="rsb" id="reset-main" type="button">Återställ</button><button class="rsb" id="bt-hist" type="button" aria-label="Träningshistorik">Historik</button></div>
+    <div class="ldrow"><div class="ldinfo" id="ld-sub"></div><button class="rsb" id="reset-main" type="button">Återställ</button><button class="rsb" id="bt-mt" type="button">Min träning</button><button class="rsb" id="bt-hist" type="button" aria-label="Träningshistorik">Historik</button></div>
     <button class="big sec" id="bt-set" type="button" aria-expanded="false"><span class="bt">Inställningar</span><span class="bs">Pass, utrustning, sport, tider och favoriter</span></button>
     <div class="nerd" id="nerd">
       <div class="hdr"><div class="cats" id="cats" role="group" aria-label="Inställningar"><button type="button" class="cat" data-c="pass" data-tip="Välj mellan dagens pass, ett snabbpass på 5 minuter eller ett eget pass där du väljer övningarna själv. Du är kökschefen."><span class="cl">Pass</span><span class="cv" id="cs-pass"></span></button><button type="button" class="cat" data-c="eq" data-tip="Välj vilken utrustning du vill träna styrka med: egen kropp, gummiband, hantlar eller kettlebell. Alla duger, även ingen alls."><span class="cl">Utrustning</span><span class="cv" id="cs-eq"></span></button><button type="button" class="cat" data-c="sp" data-tip="Pass som är extra bra för löpning, fotboll, längdskidåkning, crossfit eller padel. Din sport, dina muskler."><span class="cl">Sport</span><span class="cv" id="cs-sp"></span></button><button type="button" class="cat" data-c="prog" data-tip="Välj ett träningsprogram på 2–52 veckor: hela kroppen, armar, överkropp eller ben. Passen blir successivt svårare, precis som livet, fast roligare."><span class="cl">Program</span><span class="cv" id="cs-prog"></span></button><button type="button" class="cat" data-c="time" data-tip="Justera hur länge du kör och vilar, hur lång paus du tar mellan varven och hur många varv du kör. Här är du chef över klockan."><span class="cl">Tider</span><span class="cv" id="cs-time"></span></button><button type="button" class="cat" data-c="fav" data-tip="Dina sparade egna pass. Visa ett pass i listan eller kör det direkt. Ett litet bibliotek med dina bästa."><span class="cl">Favoriter</span><span class="cv" id="cs-fav"></span></button></div></div>
@@ -1166,6 +1177,7 @@ html.touring .bubble{z-index:2100}
 
 <div id="pr" class="hidden" role="dialog" aria-modal="true" aria-label="Dagens pass"><div class="pr-card"><div class="rpet pr-pet" id="pr-pet" aria-hidden="true"></div><button type="button" class="pr-x" id="pr-x" aria-label="Stäng">&#10005;</button><div class="pr-top"><div class="pr-tx"><div class="pr-h" id="pr-h">Ditt pass idag</div><div class="pr-tm" id="pr-tm"></div><div class="pr-s" id="pr-s"></div></div></div><div class="pr-body" id="pr-body"></div><button type="button" class="vp-y pr-gob" id="pr-go">Låter bra, kör!</button><div class="pr-two"><button type="button" class="vp-new" id="pr-ez">Lite lättare</button><button type="button" class="vp-new" id="pr-hd">Lite tyngre</button></div><div class="pr-fh">Fokus på något speciellt idag? Välj en eller flera.</div><div class="pr-foc" id="pr-foc" role="group" aria-label="Fokus idag"></div><div class="pr-act"><button type="button" class="vp-no" id="pr-own">Komponera själv</button></div></div></div>
 <div id="pf" class="hidden" role="dialog" aria-modal="true" aria-label="Din grundprofil"><div class="pf-card"><div class="pf-h">Berätta lite om dig</div><div class="pf-q">Hur gammal är du?</div><div class="pf-o" id="pf-age"><button type="button" data-v="0"><b>18–34 år</b><small>Utveckla kapacitet</small></button><button type="button" data-v="1"><b>35–49 år</b><small>Utveckla och bibehålla kapacitet</small></button><button type="button" data-v="2"><b>50–64 år</b><small>Utveckla kapacitet, motverka åldrande</small></button><button type="button" data-v="3"><b>65–74 år</b><small>Styrka, kondition och funktion</small></button><button type="button" data-v="4"><b>75+ år</b><small>Funktion, balans och självständighet</small></button></div><div class="pf-q">Hur skulle du beskriva din aktivitetsnivå?</div><div class="pf-o" id="pf-act"><button type="button" data-v="0">Jag rör mig relativt lite.</button><button type="button" data-v="1">Jag promenerar regelbundet och tränar ibland.</button><button type="button" data-v="2">Jag tränar regelbundet flera dagar i veckan.</button></div><div class="pf-sum"><b>Din grundprofil</b><span id="pf-sum">–</span></div><button type="button" class="pf-go" id="pf-go" disabled>Spara</button><button type="button" class="pf-skip" id="pf-skip">Hoppa över</button></div></div>
+<div id="mt" class="hidden" role="dialog" aria-modal="true" aria-label="Min träning"><div class="mt-card"><button type="button" class="mt-x" id="mt-x" aria-label="Stäng">&#10005;</button><div class="mt-h" id="mt-h">Min träning</div><div id="mt-b"></div></div></div>
 <script>
 (function(){
   var cfg={work:30,rest:15,rounds:8};
@@ -2621,6 +2633,105 @@ var WHERO=[["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwL
   $('pr-hd').addEventListener('click',function(){prNew(1)});
   $('pr-x').addEventListener('click',function(){prClose()});
   $('pr-own').addEventListener('click',function(){PADJ=0;PSEED=0;PFOC=[];prClose();try{renderToday()}catch(e){}$('pick-open').click();setTimeout(function(){try{if(coachDue())coachShow()}catch(e){}},900)});
+  var PLV=null;
+  function plv(n){if(!PLV){PLV={};POOL.forEach(function(sl){sl.forEach(function(lv,i){lv.forEach(function(x){if(PLV[x]==null)PLV[x]=i})})})}return PLV[n]}
+  function wkStart(d){return d-((d+3)%7)}
+  function wkNum(ws){var t=new Date((ws+3)*864e5),y=Date.UTC(t.getUTCFullYear(),0,1),doy=Math.round((t.getTime()-y)/864e5)+1;return Math.floor((doy-1)/7)+1}
+  function mtFmt(m){m=Math.round(m);return m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min'}
+  function mtBars(v,lb){
+    var W=340,H=150,l=26,r=6,t=16,b=22,n=v.length,mx=Math.max.apply(null,v.concat([1])),st=Math.max(10,Math.ceil(mx/3/10)*10),top=st*Math.ceil(mx/st),bw=(W-l-r)/n,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Träningstid per vecka">';
+    for(var g=0;g<=top;g+=st){var y=t+(H-t-b)*(1-g/top);o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#d5e6e1" stroke-width="1"/><text x="'+(l-4)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#5b7a74">'+g+'</text>'}
+    v.forEach(function(x,i){var h=(H-t-b)*x/top,cx=l+bw*i+bw/2,y=H-b-h;if(x>0)o+='<rect x="'+(cx-bw*.3)+'" y="'+y+'" width="'+bw*.6+'" height="'+h+'" rx="3" fill="#2a7f6f"/><text x="'+cx+'" y="'+(y-3)+'" font-size="9" font-weight="700" text-anchor="middle" fill="#1d3b36">'+Math.round(x)+'</text>';else o+='<rect x="'+(cx-bw*.3)+'" y="'+(H-b-2)+'" width="'+bw*.6+'" height="2" rx="1" fill="#c9ddd8"/>';o+='<text x="'+cx+'" y="'+(H-7)+'" font-size="9" text-anchor="middle" fill="#5b7a74">'+lb[i]+'</text>'});
+    return o+'</svg>'
+  }
+  function mtLine(v,lb,mn,mx,ticks,col,unit){
+    var W=340,H=150,l=ticks?40:26,r=10,t=14,b=22,n=v.length,dx=(W-l-r)/Math.max(1,n-1),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Utveckling över tid">',pts=[],seg='';
+    var yy=function(x){return t+(H-t-b)*(1-(x-mn)/(mx-mn))};
+    (ticks||[[mn,String(mn)],[(mn+mx)/2,String((mn+mx)/2)],[mx,String(mx)]]).forEach(function(k){var y=yy(k[0]);o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#d5e6e1" stroke-width="1"/><text x="'+(l-5)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#5b7a74">'+k[1]+'</text>'});
+    v.forEach(function(x,i){var cx=l+dx*i;o+='<text x="'+cx+'" y="'+(H-7)+'" font-size="9" text-anchor="middle" fill="#5b7a74">'+lb[i]+'</text>';if(x==null){if(seg)pts.push(seg);seg='';return}seg+=(seg?'L':'M')+cx.toFixed(1)+' '+yy(x).toFixed(1)});
+    if(seg)pts.push(seg);pts.forEach(function(d){o+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'});
+    v.forEach(function(x,i){if(x==null)return;var cx=l+dx*i;o+='<circle cx="'+cx+'" cy="'+yy(x)+'" r="3.5" fill="'+col+'"/><text x="'+cx+'" y="'+(yy(x)-7)+'" font-size="9" font-weight="700" text-anchor="middle" fill="#1d3b36">'+(unit==='lv'?'':Math.round(x))+'</text>'});
+    return o+'</svg>'
+  }
+  function mtMulti(v1,v2,v3,lb,mx){
+    var W=340,H=210,l=30,r=50,t=14,b=22,n=lb.length,dx=(W-l-r)/Math.max(1,n-1),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Träning över tid">';
+    var y1=function(x){return t+(H-t-b)*(1-x/mx)},y3=function(x){return t+(H-t-b)*(1-x/2)};
+    for(var g=0;g<=3;g++){var y=t+(H-t-b)*(1-g/3);o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#d5e6e1" stroke-width="1"/><text x="'+(l-5)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#5b7a74">'+Math.round(mx*g/3)+'</text>'}
+    [[0,'Lätt'],[1,'Medel'],[2,'Tuff']].forEach(function(k){o+='<text x="'+(W-r+14)+'" y="'+(y3(k[0])+3)+'" font-size="9" fill="#d9822b">'+k[1]+'</text>'});
+    lb.forEach(function(x,i){o+='<text x="'+(l+dx*i)+'" y="'+(H-7)+'" font-size="9" text-anchor="middle" fill="#5b7a74">'+x+'</text>'});
+    [[v1,y1,'#2a7f6f'],[v2,y1,'#3b6ea5'],[v3,y3,'#d9822b']].forEach(function(S){var d='';
+      S[0].forEach(function(x,i){if(x==null)return;d+=(d?'L':'M')+(l+dx*i).toFixed(1)+' '+S[1](x).toFixed(1)});
+      if(d)o+='<path d="'+d+'" fill="none" stroke="'+S[2]+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      S[0].forEach(function(x,i){if(x==null)return;o+='<circle cx="'+(l+dx*i)+'" cy="'+S[1](x)+'" r="2.5" fill="'+S[2]+'"/>'})
+    });
+
+    return o+'</svg>'
+  }
+  function mtBarsLv(v,lv,lb){
+    var W=340,H=190,l=30,r=8,t=18,b=22,n=v.length,mx=Math.max(30,Math.ceil(Math.max.apply(null,v)/30)*30),bw=(W-l-r)/n,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Träningstid per vecka">',C=['#a6d8cc','#4fa593','#1f6b5d'];
+    for(var g=0;g<=3;g++){var y=t+(H-t-b)*(1-g/3);o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#d5e6e1" stroke-width="1"/><text x="'+(l-5)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#5b7a74">'+Math.round(mx*g/3)+'</text>'}
+    v.forEach(function(x,i){var cx=l+bw*i+bw/2,h=(H-t-b)*x/mx,y=H-b-h,c=lv[i]==null?'#b9cfc9':C[Math.max(0,Math.min(2,Math.round(lv[i])))];
+      if(x>0)o+='<rect x="'+(cx-bw*.33)+'" y="'+y+'" width="'+bw*.66+'" height="'+h+'" rx="3" fill="'+c+'"/><text x="'+cx+'" y="'+(y-4)+'" font-size="9" font-weight="700" text-anchor="middle" fill="#1d3b36">'+Math.round(x)+'</text>';
+      else o+='<rect x="'+(cx-bw*.33)+'" y="'+(H-b-2)+'" width="'+bw*.66+'" height="2" rx="1" fill="#c9ddd8"/>';
+      o+='<text x="'+cx+'" y="'+(H-7)+'" font-size="9" text-anchor="middle" fill="#5b7a74">'+lb[i]+'</text>'});
+    return o+'</svg>'
+  }
+  function mtBars3(v1,v2,v3,lb){
+    var W=340,H=200,l=30,r=44,t=14,b=22,n=lb.length,mx=Math.max(30,Math.ceil(Math.max.apply(null,v1.concat(v2.filter(function(x){return x!=null})))/30)*30),gw=(W-l-r)/n,bw=Math.min(11,gw/3.4),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Träning vecka för vecka">',ch=H-t-b;
+    for(var g=0;g<=3;g++){var y=t+ch*(1-g/3);o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#d5e6e1" stroke-width="1"/><text x="'+(l-5)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#5b7a74">'+Math.round(mx*g/3)+'</text>'}
+    [[0,'Lätt'],[1,'Medel'],[2,'Tuff']].forEach(function(k){o+='<text x="'+(W-r+6)+'" y="'+(t+ch*(1-(k[0]+1)/3)+3)+'" font-size="9" fill="#d9822b">'+k[1]+'</text>'});
+    for(var i=0;i<n;i++){var cx=l+gw*i+gw/2;
+      [[v1[i],mx,'#2a7f6f',-1],[v2[i],mx,'#3b6ea5',0],[v3[i]==null?null:v3[i]+1,3,'#d9822b',1]].forEach(function(B){var x=B[0];if(x==null)return;var h=Math.max(x>0?2:0,ch*x/B[1]);if(x<=0&&B[3]!==1&&B[3]!==0&&B[3]!==-1)return;var bx=cx+B[3]*(bw+1),tx=B[3]===1?['Lätt','Medel','Tuff'][Math.round(x-1)]:String(Math.round(x)),inn=h>=(tx.length*5+8);o+='<rect x="'+(bx-bw/2)+'" y="'+(H-b-h)+'" width="'+bw+'" height="'+h+'" rx="2" fill="'+B[2]+'"/><text transform="translate('+(bx+3)+' '+(inn?H-b-4:H-b-h-3)+') rotate(-90)" font-size="8.5" font-weight="700" fill="'+(inn?'#fff':'#1d3b36')+'">'+tx+'</text>'});
+      o+='<text x="'+cx+'" y="'+(H-7)+'" font-size="9" text-anchor="middle" fill="#5b7a74">'+lb[i]+'</text>'}
+    return o+'</svg>'
+  }
+  function mtBarsNest(v1,v2,v3,lb){
+    var W=340,H=230,l=30,r=8,t=18,b=22,n=lb.length,mx=Math.max(30,Math.ceil(Math.max.apply(null,v1)/30)*30),gw=(W-l-r)/n,ow=Math.min(32,gw*.86),iw=(ow-6)/2,ch=H-t-b,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Träning vecka för vecka">';
+    for(var g=0;g<=3;g++){var y=t+ch*(1-g/3);o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="#d5e6e1" stroke-width="1"/><text x="'+(l-5)+'" y="'+(y+3)+'" font-size="9" text-anchor="end" fill="#5b7a74">'+Math.round(mx*g/3)+'</text>'}
+    o+='<text x="'+(l-5)+'" y="'+(t-6)+'" font-size="9" text-anchor="end" fill="#5b7a74">min</text>';
+    var txt=function(x,y0,h,s){var inn=h>=s.length*5+8;if(!inn&&/ min$/.test(s)){s=s.replace(' min','');inn=h>=s.length*5+8}if(!inn&&s.length>3)s=s.charAt(0);return '<text transform="translate('+(x+iw/2+3)+' '+(inn?y0-4:y0-h-3)+') rotate(-90)" font-size="8.5" font-weight="700" fill="'+(inn?'#fff':'#1d3b36')+'">'+s+'</text>'};
+    for(var i=0;i<n;i++){var cx=l+gw*i+gw/2,x0=cx-ow/2,base=H-b,h1=ch*v1[i]/mx;
+      if(v1[i]>0){o+='<rect x="'+x0+'" y="'+(base-h1)+'" width="'+ow+'" height="'+h1+'" rx="3" fill="#bfe0d8"/><text x="'+cx+'" y="'+(base-h1-4)+'" font-size="9" font-weight="700" text-anchor="middle" fill="#1d3b36">'+Math.round(v1[i])+' min</text>';
+        if(v2[i]!=null){var h2=ch*v2[i]/mx;o+='<rect x="'+(x0+2)+'" y="'+(base-h2)+'" width="'+iw+'" height="'+h2+'" rx="2" fill="#3b6ea5"/>'+txt(x0+2,base,h2,Math.round(v2[i])+' min')}
+        if(v3[i]!=null){var h3=h1*(v3[i]+1)/3,tl=['Lätt','Medel','Tuff'][Math.max(0,Math.min(2,Math.round(v3[i])))];o+='<rect x="'+(x0+4+iw)+'" y="'+(base-h3)+'" width="'+iw+'" height="'+h3+'" rx="2" fill="#d9822b"/>'+txt(x0+4+iw,base,h3,tl)}}
+      else o+='<rect x="'+x0+'" y="'+(base-2)+'" width="'+ow+'" height="2" rx="1" fill="#c9ddd8"/>';
+      o+='<text x="'+cx+'" y="'+(H-7)+'" font-size="9" text-anchor="middle" fill="#5b7a74">'+lb[i]+'</text>'}
+    return o+'</svg>'
+  }
+  function mtBuild(){
+    var NW=8,log=cfg.log||{},tod=dnOf(new Date()),w0=wkStart(tod)-(NW-1)*7,A=[],i,k,tn=0,ts=0,tk=0,dy4=0;
+    for(i=0;i<NW;i++)A.push({n:0,m:0,ls:0,lc:0});
+    for(k in log){var e=log[k],d=+k;if(!e||!e.n||isNaN(d))continue;tn+=e.n;ts+=e.s||0;tk+=e.kc||0;if(d>tod-28&&d<=tod)dy4++;if(d<w0||d>tod)continue;var a=A[Math.floor((d-w0)/7)];a.n+=e.n;a.m+=(e.s||0)/60;(e.ex||[]).forEach(function(x){var l=plv(x);if(l!=null){a.ls+=l;a.lc++}})}
+    var lb=A.map(function(x,j){return 'v'+wkNum(w0+j*7)}),b=$('mt-b');
+    if(!tn){b.innerHTML='<div class="mt-e">Inga pass loggade ännu. Kör ditt första pass så fylls diagrammen på.</div>';return}
+    var mins=A.map(function(x){return x.m}),avg=A.map(function(x){return x.n?x.m/x.n:null}),lev=A.map(function(x){return x.lc?x.ls/x.lc:null}),tot8=mins.reduce(function(p,c){return p+c},0),n8=A.reduce(function(p,c){return p+c.n},0);
+    var fl=function(a){var f=a.filter(function(x){return x!=null});return f.length>1?[f[0],f[f.length-1]]:null},fa=fl(avg),fv=fl(lev);
+    var lvT=function(x){return x<.5?'lätta':x<1.5?'medelsvåra':'tuffa'};
+    var ta=fa?(fa[1]>fa[0]+.5?'Dina pass har blivit längre: från '+Math.round(fa[0])+' till '+Math.round(fa[1])+' min.':fa[1]<fa[0]-.5?'Dina pass är något kortare nu: '+Math.round(fa[1])+' min mot '+Math.round(fa[0])+' min.':'Du håller ungefär samma längd på passen, runt '+Math.round(fa[1])+' min.'):'Snittlängd per pass, minuter.';
+    var tv=fv?(fv[1]>fv[0]+.1?'Du har gått mot tuffare övningar. Snittet ligger nu på '+lvT(fv[1])+' övningar.':fv[1]<fv[0]-.1?'Övningarna har blivit lite lättare på sistone.':'Du ligger stabilt på '+lvT(fv[1])+' övningar.'):'Snittnivå på övningarna du kört.';
+    var ds=[],K;for(K in log){var q=log[K],dd=+K;if(q&&q.n&&!isNaN(dd)&&dd>tod-56&&dd<=tod)ds.push(dd)}ds.sort(function(x,y){return x-y});
+    var rows=ds.map(function(dd){var q=log[dd],wk=0,ls=0,lc=0;ds.forEach(function(d2){if(d2<=dd&&d2>dd-7)wk+=(log[d2].s||0)/60});(q.ex||[]).forEach(function(x){var l=plv(x);if(l!=null){ls+=l;lc++}});return {d:dd,wk:wk,mp:(q.s||0)/60/q.n,lv:lc?ls/lc:null}}).slice(-14);
+    var nm=(cfg.name||'').trim(),nmS=nm?', '+nm:'',c28=0,p28=0;
+    for(K in log){var z=log[K];if(!z||!z.n)continue;var dz=+K;if(dz>tod-14&&dz<=tod)c28+=z.n;else if(dz>tod-28&&dz<=tod-14)p28+=z.n}
+    var parts=[];
+    if(tn<3)parts.push('Bra start'+nmS+'! Några pass till så syns riktningen.');
+    else{
+      var okl=rows.filter(function(x){return x.lv!=null}),okm=rows.map(function(x){return x.mp}),h=Math.floor(rows.length/2),lvU=false,lvD=false,mpU=false;
+      if(okl.length>=4){var hh=Math.floor(okl.length/2),a1=okl.slice(0,hh).reduce(function(p,c){return p+c.lv},0)/hh,a2=okl.slice(hh).reduce(function(p,c){return p+c.lv},0)/(okl.length-hh);lvU=a2>a1+.1;lvD=a2<a1-.1}
+      if(rows.length>=4){var m1=okm.slice(0,h).reduce(function(p,c){return p+c},0)/h,m2=okm.slice(h).reduce(function(p,c){return p+c},0)/(okm.length-h);mpU=m2>m1+1}
+      var good=[];if(c28>p28)good.push('tränar oftare');if(mpU)good.push('kör längre pass');if(lvU)good.push('har tuffare övningar');
+      if(good.length)parts.push('Det går bra'+nmS+'! Du '+good.join(' och ')+'.');
+      else if(c28<p28)parts.push('Lite lugnare de senaste veckorna'+nmS+'. Ett kort pass i dag får igång rytmen igen.');
+      else parts.push('Stabilt'+nmS+'. Du håller en jämn nivå. Prova ett tuffare pass när du känner dig redo.');
+    }
+    var lb2=rows.map(function(x,i){var t=new Date(x.d*864e5);return (rows.length>8&&i%2)?'':t.getUTCDate()+'/'+(t.getUTCMonth()+1)});
+    var mxm=Math.max(30,Math.ceil(Math.max.apply(null,rows.map(function(x){return x.wk}).concat([5]))/30)*30);
+    b.innerHTML='<div class="mt-t"><div><b>'+tn+'</b><span>pass totalt</span></div><div><b>'+mtFmt(ts/60)+'</b><span>träningstid totalt</span></div><div><b>'+dy4+'</b><span>träningsdagar senaste 4 veckorna</span></div></div>'+
+    '<div class="mt-c"><h3>Din träning vecka för vecka</h3><p>Senaste 8 veckorna.</p><div class="mt-lg"><span><i style="background:#bfe0d8"></i>Minuter totalt</span><span><i style="background:#3b6ea5"></i>Minuter per pass</span><span><i style="background:#d9822b"></i>Övningsnivå</span></div>'+mtBarsNest(mins,avg,lev,lb)+'<p class="mt-n">'+parts[0]+'</p></div>'
+  }
+  function mtOpen(){var nn=(cfg.name||'').trim();$('mt-h').textContent=nn?'Så här har du tränat, '+nn:'Så här har du tränat';mtBuild();var o=$('mt');o.classList.remove('hidden');void o.offsetWidth;o.classList.add('in');$('mt').querySelector('.mt-card').scrollTop=0}
+  function mtClose(){var o=$('mt');o.classList.remove('in');setTimeout(function(){o.classList.add('hidden')},450)}
+  $('w-mt').addEventListener('click',mtOpen);$('bt-mt').addEventListener('click',mtOpen);$('mt-x').addEventListener('click',mtClose);
   var PFA=['18–34 år','35–49 år','50–64 år','65–74 år','75+ år'],PFD=['Utveckla kapacitet','Utveckla och bibehålla kapacitet','Utveckla kapacitet, motverka åldrande','Styrka, kondition och funktion','Funktion, balans och självständighet'],PFB=['Lite aktiv','Vardagsaktiv','Tränad'],PFT=[null,null];
   if(cfg.pa!=null&&!cfg.pv){cfg.pa=[0,2,3][cfg.pa]||0;cfg.pv=2;saveCfg()}
   function pfLab(){return (cfg.pa>=0&&cfg.pb>=0&&cfg.pa!=null&&cfg.pb!=null)?PFA[cfg.pa]+' \u00b7 '+PFB[cfg.pb]:''}
