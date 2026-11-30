@@ -853,6 +853,18 @@ html.touring .bubble{z-index:2100}
 .vp-y{display:block;width:100%;padding:13px;border:0;border-radius:999px;background:#2a7f6f;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .vp-v{display:block;text-align:center;margin:2px 0 8px;font-weight:700;color:#2a7f6f;text-decoration:underline}
 .pr-card{position:relative;width:100%;max-width:360px;max-height:88vh;display:flex;flex-direction:column;padding:14px 12px 8px;border-radius:26px;background:#fff;color:#1d3b36;box-shadow:0 12px 44px rgba(0,0,0,.4);transform:translateY(120px);opacity:0;transition:transform .45s ease-in,opacity .4s ease-in}
+#pf{position:fixed;inset:0;z-index:93;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(16,34,26,0);transition:background .5s}
+#pf.hidden{display:none}#pf.in{background:rgba(16,34,26,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.pf-card{position:relative;width:100%;max-width:420px;max-height:100%;overflow:auto;background:#fff;color:#1d3b36;border-radius:22px;padding:18px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.3);transform:translateY(90px);opacity:0;transition:transform .4s ease-in,opacity .35s ease-in}
+#pf.in .pf-card{transform:none;opacity:1;transition:transform 1s cubic-bezier(.16,.84,.3,1),opacity .8s ease-out}
+.pf-h{font-weight:800;font-size:1.15rem;margin:0 0 10px}.pf-q{font-weight:700;font-size:.98rem;margin:12px 0 6px}
+.pf-o{display:flex;flex-direction:column;gap:6px}.pf-o button small{display:block;font-size:.78rem;opacity:.8;margin-top:1px}#pf-age button{padding:7px 8px}#pf-act button b{font-weight:inherit}
+.pf-o button{flex:1;padding:10px 8px;border-radius:14px;border:1.5px solid #b9d3cc;background:#f3f9f7;color:#1d3b36;font:inherit;font-size:.92rem;line-height:1.25;cursor:pointer;text-align:center}
+.pf-o button.on{background:#2a7f6f;border-color:#2a7f6f;color:#fff;font-weight:700}
+.pf-sum{margin:14px 0 4px;padding:10px 12px;border-radius:14px;background:#eaf5f2;font-size:.95rem}.pf-sum b{display:block;font-size:.78rem;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.pf-go{display:block;width:100%;margin-top:10px;height:42px;border:0;border-radius:999px;background:#2a7f6f;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}.pf-go:disabled{opacity:.4;cursor:default}
+.pf-skip{display:block;width:100%;margin-top:4px;padding:8px;border:0;background:none;color:#1d3b36;font:inherit;opacity:.75;cursor:pointer}
+.pfrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 0;font-size:.85rem}.pfrow b{font-weight:700}
 #pr{position:fixed;inset:0;z-index:92;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(16,34,26,0);transition:background .5s}
 #pr.hidden{display:none}
 #pr.in{background:rgba(16,34,26,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -1064,6 +1076,7 @@ html.touring .bubble{z-index:2100}
     </div>
     <div class="seg lvl" id="seg" role="group" aria-label="Belastning"><button type="button" data-l="0">Lätt</button><button type="button" data-l="1">Medel</button><button type="button" data-l="2">Hårt</button></div>
     <div class="bar" id="bar"></div>
+    <div class="pfrow"><span><b>Din grundprofil:</b> <span id="pf-cur"></span></span><button class="rsb" id="pf-edit" type="button">Ändra</button></div>
     <div class="ldrow"><div class="ldinfo" id="ld-sub"></div><button class="rsb" id="reset-main" type="button">Återställ</button><button class="rsb" id="bt-hist" type="button" aria-label="Träningshistorik">Historik</button></div>
     <button class="big sec" id="bt-set" type="button" aria-expanded="false"><span class="bt">Inställningar</span><span class="bs">Pass, utrustning, sport, tider och favoriter</span></button>
     <div class="nerd" id="nerd">
@@ -1152,6 +1165,7 @@ html.touring .bubble{z-index:2100}
 <div id="tour" class="tour hidden" role="dialog" aria-modal="true" aria-labelledby="tour-t"><div class="tour-hl" id="tour-hl"></div><div class="tour-hand" id="tour-hand" aria-hidden="true"><svg viewBox="0 0 92 82" width="92" height="82"><g transform="rotate(-22 24 3)"><g fill="#5b3a22" stroke="#5b3a22" stroke-width="5" stroke-linejoin="round"><rect x="17" y="3" width="14" height="48" rx="7"/><rect x="31" y="31" width="11" height="26" rx="5.5"/><rect x="41" y="34" width="11" height="24" rx="5.5"/><rect x="51" y="38" width="9" height="21" rx="4.5"/><rect x="12" y="44" width="48" height="32" rx="15"/><rect x="4" y="42" width="15" height="26" rx="7.5" transform="rotate(14 11 55)"/></g><g fill="#ffe3c4"><rect x="17" y="3" width="14" height="48" rx="7"/><rect x="31" y="31" width="11" height="26" rx="5.5"/><rect x="41" y="34" width="11" height="24" rx="5.5"/><rect x="51" y="38" width="9" height="21" rx="4.5"/><rect x="12" y="44" width="48" height="32" rx="15"/><rect x="4" y="42" width="15" height="26" rx="7.5" transform="rotate(14 11 55)"/></g><g stroke="#5b3a22" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M31 36v12M41.5 39v11M51 42v10"/><path d="M18 56c1 3 3 5 6 6"/></g></g></svg></div><div class="tour-c" id="tour-c"><div class="tour-by">Coachhjälpen</div><div class="tour-dots" id="tour-dots"></div><h2 id="tour-t"></h2><p id="tour-p"></p><div class="tour-mock" id="tour-mock"></div><div class="tour-b"><button type="button" id="tour-back">Tillbaka</button><button type="button" id="tour-next" class="tn">Nästa</button></div><button type="button" id="tour-skip" class="tour-x"></button></div></div>
 
 <div id="pr" class="hidden" role="dialog" aria-modal="true" aria-label="Dagens pass"><div class="pr-card"><div class="rpet pr-pet" id="pr-pet" aria-hidden="true"></div><button type="button" class="pr-x" id="pr-x" aria-label="Stäng">&#10005;</button><div class="pr-top"><div class="pr-tx"><div class="pr-h" id="pr-h">Ditt pass idag</div><div class="pr-tm" id="pr-tm"></div><div class="pr-s" id="pr-s"></div></div></div><div class="pr-body" id="pr-body"></div><button type="button" class="vp-y pr-gob" id="pr-go">Låter bra, kör!</button><div class="pr-two"><button type="button" class="vp-new" id="pr-ez">Lite lättare</button><button type="button" class="vp-new" id="pr-hd">Lite tyngre</button></div><div class="pr-fh">Fokus på något speciellt idag? Välj en eller flera.</div><div class="pr-foc" id="pr-foc" role="group" aria-label="Fokus idag"></div><div class="pr-act"><button type="button" class="vp-no" id="pr-own">Komponera själv</button></div></div></div>
+<div id="pf" class="hidden" role="dialog" aria-modal="true" aria-label="Din grundprofil"><div class="pf-card"><div class="pf-h">Berätta lite om dig</div><div class="pf-q">Hur gammal är du?</div><div class="pf-o" id="pf-age"><button type="button" data-v="0"><b>18–34 år</b><small>Utveckla kapacitet</small></button><button type="button" data-v="1"><b>35–49 år</b><small>Utveckla och bibehålla kapacitet</small></button><button type="button" data-v="2"><b>50–64 år</b><small>Utveckla kapacitet, motverka åldrande</small></button><button type="button" data-v="3"><b>65–74 år</b><small>Styrka, kondition och funktion</small></button><button type="button" data-v="4"><b>75+ år</b><small>Funktion, balans och självständighet</small></button></div><div class="pf-q">Hur skulle du beskriva din aktivitetsnivå?</div><div class="pf-o" id="pf-act"><button type="button" data-v="0">Jag rör mig relativt lite.</button><button type="button" data-v="1">Jag promenerar regelbundet och tränar ibland.</button><button type="button" data-v="2">Jag tränar regelbundet flera dagar i veckan.</button></div><div class="pf-sum"><b>Din grundprofil</b><span id="pf-sum">–</span></div><button type="button" class="pf-go" id="pf-go" disabled>Spara</button><button type="button" class="pf-skip" id="pf-skip">Hoppa över</button></div></div>
 <script>
 (function(){
   var cfg={work:30,rest:15,rounds:8};
@@ -2607,9 +2621,33 @@ var WHERO=[["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwL
   $('pr-hd').addEventListener('click',function(){prNew(1)});
   $('pr-x').addEventListener('click',function(){prClose()});
   $('pr-own').addEventListener('click',function(){PADJ=0;PSEED=0;PFOC=[];prClose();try{renderToday()}catch(e){}$('pick-open').click();setTimeout(function(){try{if(coachDue())coachShow()}catch(e){}},900)});
+  var PFA=['18–34 år','35–49 år','50–64 år','65–74 år','75+ år'],PFD=['Utveckla kapacitet','Utveckla och bibehålla kapacitet','Utveckla kapacitet, motverka åldrande','Styrka, kondition och funktion','Funktion, balans och självständighet'],PFB=['Lite aktiv','Vardagsaktiv','Tränad'],PFT=[null,null];
+  if(cfg.pa!=null&&!cfg.pv){cfg.pa=[0,2,3][cfg.pa]||0;cfg.pv=2;saveCfg()}
+  function pfLab(){return (cfg.pa>=0&&cfg.pb>=0&&cfg.pa!=null&&cfg.pb!=null)?PFA[cfg.pa]+' \u00b7 '+PFB[cfg.pb]:''}
+  function pfShowCur(){var e=$('pf-cur');if(e)e.textContent=pfLab()||'inte vald'}
+  function pfUpd(){
+    ['pf-age','pf-act'].forEach(function(id,k){document.querySelectorAll('#'+id+' button').forEach(function(b){b.classList.toggle('on',PFT[k]===Number(b.dataset.v))})});
+    var ok=PFT[0]!==null&&PFT[1]!==null;$('pf-sum').textContent=ok?PFA[PFT[0]]+' \u00b7 '+PFB[PFT[1]]:'Välj ålder och aktivitetsnivå';$('pf-go').disabled=!ok;
+  }
+  function pfOpen(){
+    PFT=[cfg.pa!=null?cfg.pa:null,cfg.pb!=null?cfg.pb:null];pfUpd();
+    var o=$('pf');o.classList.remove('hidden');void o.offsetWidth;o.classList.add('in');
+  }
+  function pfClose(){var o=$('pf');o.classList.remove('in');setTimeout(function(){o.classList.add('hidden')},450)}
+  document.querySelectorAll('#pf-age button,#pf-act button').forEach(function(b){b.addEventListener('click',function(){PFT[b.parentNode.id==='pf-age'?0:1]=Number(b.dataset.v);pfUpd()})});
+  $('pf-go').addEventListener('click',function(){
+    if(PFT[0]===null||PFT[1]===null)return;
+    var ch=cfg.pa!==PFT[0]||cfg.pb!==PFT[1];cfg.pa=PFT[0];cfg.pb=PFT[1];cfg.pv=2;cfg.pfSeen=1;saveCfg();
+    if(ch){var nl=Math.max(0,PFT[1]-(PFT[0]>=3?1:0));var bt=document.querySelector('#seg button[data-l="'+nl+'"]');if(bt)bt.click()}
+    pfShowCur();pfClose();
+  });
+  $('pf-skip').addEventListener('click',function(){cfg.pfSeen=1;saveCfg();pfClose()});
+  $('pf-edit').addEventListener('click',function(){pfOpen()});
+  pfShowCur();
   $('w-go').addEventListener('click',function(){
     $('welcome').classList.add('hidden');$('setup').classList.remove('hidden');
     var m=document.querySelector('main');if(m)m.scrollTop=0;
+    if(!cfg.pfSeen)setTimeout(pfOpen,350);
   });
   welcome();
   function rbk(d){cfg.rb=Math.min(180,Math.max(10,(cfg.rb||60)+d));saveCfg();renderToday()}
