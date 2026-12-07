@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#3f8a63">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Din träningshjälp</title>
@@ -658,7 +659,7 @@ html.touring .bubble{z-index:2100}
 
 .exe{display:block;font-size:.8rem;line-height:1.25;margin:2px 0 4px;color:var(--bf,#3b6b52)}
 .exq{display:inline-block;margin:6px 0 0 6px;font:inherit;font-size:.82rem;font-weight:600;border:1.5px solid var(--ba,#7aa68c);border-radius:14px;padding:3px 10px;background:transparent;color:var(--bf,#3b6b52);cursor:pointer;vertical-align:top}.exq.on{background:var(--bf,#3b6b52);color:#fff;border-color:var(--bf,#3b6b52)}
-.bq{display:inline-block;white-space:nowrap;margin-top:10px;padding:7px 13px;border:1.5px solid rgba(255,255,255,.75);border-radius:20px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.14);cursor:pointer;position:relative;z-index:2}.bq.on::before{content:'✓ '}.bq.on{background:#fff;color:#a95f49;border-color:#fff}.tickbtn.qon{background:#fff;color:#a95f49}
+.bq{display:inline-block;box-sizing:border-box;max-width:100%;overflow:hidden;white-space:nowrap;margin-top:10px;padding:7px 13px;border:1.5px solid rgba(255,255,255,.75);border-radius:20px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.14);cursor:pointer;position:relative;z-index:2}.bq.on::before{content:'✓ '}.bq.on{background:#fff;color:#a95f49;border-color:#fff}.tickbtn.qon{background:#fff;color:#a95f49}
 .sndrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .time.cd{color:#ffd54f;text-shadow:0 4px 18px rgba(0,0,0,.28)}
 .time.cdp{animation:cdpop .9s ease-out}
@@ -1442,7 +1443,7 @@ var QMAP={'Jumping jacks':['Steg-jack','Sidosteg med armsvingar'],'Lätta jumpin
     $('gs-eq').textContent=((cfg.sport&&MODE!=='custom')?SPN[cfg.sport]+' · ':(T.pg&&T.pg.on&&MODE!=='custom'?'Program '+PFN[T.pg.f].toLowerCase()+' · vecka '+(T.pg.w+1)+' av '+T.pg.N+' · ':''))+(gp.length?'Du behöver: '+gj:'Ingen utrustning behövs');
     $('gs-w').textContent=(gn.db||gn.kb)?'Tips: Anpassa vikterna efter vad du klarar. Börja hellre lätt och håll god teknik hela övningen.':(gn.band?(gx.indexOf('Sidosteg med band')>=0?'Tips: Sidosteg med band görs med ett kort band runt benen. Har du bara ett vanligt gummiband kan du knyta ihop ändarna till en slinga eller vika bandet dubbelt så att det sitter lagom spänt. Välj ett band med ett motstånd som passar dig.':'Tips: Välj ett band med ett motstånd som passar dig.'):'');
     if(T.stk>=1&&MODE!=='custom'&&MODE!=='yest'){var nt=T.stk>=3?(T.tired?'Du har tränat '+T.stk+' dagar i rad, så idag är passet en nivå lugnare med lite längre vila och nya övningar.':'Du har tränat '+T.stk+' dagar i rad. Idag är vilan lite längre och övningarna nya.'):T.stk===2?'Två dagar i rad: dagens pass har nya övningar för mer omväxling.':'Du tränade igår, så dagens pass har andra övningar.';$('gs-w').textContent=($('gs-w').textContent?$('gs-w').textContent+' ':'')+nt}
-    renderFavs();
+    renderFavs();qFit();
     $('cs-time').textContent=(cfg.cvarv||cfg.gen||cfg.rgen!=null||(cfg.rb&&cfg.rb!==60)||Object.keys(cfg.ov||{}).length||Object.keys(cfg.rov||{}).length)?'Egna':'Auto';
     $('pick-open').textContent=(MODE==='custom'&&T.ex.length)?'Ändra valda övningar ('+T.ex.length+') ›':'Välj övningar ›';
     var tot=segs.reduce(function(a,s){return a+(s.t==='prep'?0:s.d)},0);
@@ -3022,14 +3023,17 @@ var WHERO=[["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwL
     persist();
     vcBtn();if(voiceOn){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}loadClips();unlockSpeech();if(!say('Röst på'))playClip(5)}else stopSpeech()});
   vcBtn();
-  function qBtn(){var on=!!cfg.quiet,t=$('quiet-t'),b=$('quietbtn');if(b){b.textContent='Lyhört: '+(on?'på':'av');b.classList.toggle('qon',on)}if(t){t.textContent='Bor lyhört – kör ninjastyle';t.classList.toggle('on',on);t.setAttribute('aria-checked',on?'true':'false')}}
+  function qBtn(){var on=!!cfg.quiet,t=$('quiet-t'),b=$('quietbtn');if(b){b.textContent='Lyhört: '+(on?'på':'av');b.classList.toggle('qon',on)}if(t){t.textContent='Bor lyhört – kör ninjastyle';t.classList.toggle('on',on);t.setAttribute('aria-checked',on?'true':'false');qFit()}}
+  function qFit(){var t=$('quiet-t');if(!t)return;t.style.fontSize='';t.style.whiteSpace='';if(!t.clientWidth)return;var fs=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>t.clientWidth&&fs>10.5){fs-=.5;t.style.fontSize=fs+'px'}if(t.scrollWidth>t.clientWidth)t.style.whiteSpace='normal'}
+  window.addEventListener('resize',qFit);
+  if(window.ResizeObserver&&$('quiet-t'))new ResizeObserver(qFit).observe($('quiet-t').parentNode);
   function qToggle(){cfg.quiet=!cfg.quiet;cfg.qo={};persist();qBtn();
     var cs=running||segs.length?segs[idx]:null;
     if(cs&&!$('run').classList.contains('hidden')){qApply(cfg.quiet,Math.max(0,idx));var ex=cs.t==='work'||cs.t==='warm'||cs.t==='cool';if(ex){$('phase').textContent=cs.n;$('round').textContent=cs.sub}if(cs.ill||ex)showFig(cs)}else renderToday()}
   $('quietbtn').addEventListener('click',qToggle);
   $('quiet-t').addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault();qToggle()});
   $('quiet-t').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.stopPropagation();ev.preventDefault();qToggle()}});
-  qBtn();
+  qBtn();setTimeout(qFit,400);
 
   var UB={};
   function idbo(cb){try{var r=indexedDB.open('dp-voice',1);r.onupgradeneeded=function(){r.result.createObjectStore('c')};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
