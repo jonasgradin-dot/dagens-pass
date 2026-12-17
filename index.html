@@ -4,7 +4,11 @@
 <link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#3f8a63">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Din träningshjälp</title>
+<title>Styrka</title>
+<meta name="apple-mobile-web-app-title" content="Styrka">
+<meta name="application-name" content="Styrka">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&family=Caveat:wght@500;700&display=swap">
 <style>
 :root{
@@ -98,6 +102,9 @@ body.work #round,body.warm #round,body.cool #round,body.rest #round{display:none
 .reps{display:none;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:1.3rem;margin:2px 0 4px;min-height:1.4em}
 .hasfig .reps{display:block}
 .hasfig .tip{min-height:3.4em;font-size:.92rem}
+@media (max-height:700px){.hasfig .tip{min-height:0;font-size:.84rem;line-height:1.28}}
+#nextbox{display:none!important}
+#f-lab{display:none!important}
 .tickbtn{align-self:center;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:6px 14px;font:inherit;font-size:.85rem;margin-top:6px;cursor:pointer}
 #f-lab{fill:currentColor;stroke:none;font:700 10px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.03em}
 #t-list{columns:1;padding-left:0}
@@ -1213,6 +1220,7 @@ html.touring .bubble{z-index:2100}
     c.log=mergeLog(bk&&bk.log,m&&m.log);
     if(!(c.work>0))c.work=30;if(!(c.rest>0))c.rest=15;if(!(c.rounds>0))c.rounds=8;
     cfg=c})();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   function persist(){var j;try{j=JSON.stringify(cfg)}catch(e){return}try{localStorage.setItem('intervall-cfg',j)}catch(e){}try{localStorage.setItem('intervall-bak',j)}catch(e){}}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   var $=function(i){return document.getElementById(i)};
@@ -1784,6 +1792,15 @@ FR.calf=[[100,16,100,32,100,60,100,46,100,58,100,83,100,106],[100,10,100,26,100,
   function histClose(){var h=$('hist');if(h)h.classList.add('hidden');document.body.style.overflow=''}
   function histOpen(){HBACK=0;HDAY=null;$('hist').classList.remove('hidden');$('hist').scrollTop=0;document.body.style.overflow='hidden';buildHist()}
   var HF=-1,HFS=[],BKM='',HDAY=null,HBACK=0,HGL=['Ben','Bröst & armar','Baksida','Rygg','Mage','Helkropp'];
+  function bkBox(){return '<div class="hx hbk"><h3>Säkerhetskopia</h3><div class="hdet-n">Din träningshistorik sparas i telefonen och finns kvar när appen uppdateras. Vill du byta telefon, eller har du använt en annan version av appen, kan du flytta historiken med en kopia. Tryck på Spara kopia innan du installerar om appen eller byter adress, så följer både historiken och dina inställningar med.</div><div class="hbk-b"><button type="button" id="bk-out">Spara kopia</button><button type="button" id="bk-in">Läs in kopia</button></div><input type="file" id="bk-f" accept=".json,application/json" hidden><div class="hdet-n" id="bk-m"></div></div>'}
+  function bkWire(){var m=$('bk-m');m.textContent=BKM;
+      $('bk-out').addEventListener('click',function(){try{var cc={},kk;for(kk in cfg)if(kk!=='log')cc[kk]=cfg[kk];var txt=JSON.stringify({app:'dagens-pass',v:2,log:cfg.log||{},cfg:cc}),f=new File([txt],'traningshistorik.json',{type:'application/json'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Träningshistorik'}).catch(function(){})}
+        else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='traningshistorik.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+        m.textContent='Kopian är skapad.'}catch(e){m.textContent='Det gick inte att skapa kopian.'}});
+      $('bk-in').addEventListener('click',function(){$('bk-f').click()});
+      $('bk-f').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result),n=0,k;if(!o||!o.log)throw 0;for(k in o.log)if(!cfg.log||!cfg.log[k])n++;var fresh=!cfg.log||!Object.keys(cfg.log).length;if(fresh&&o.cfg&&typeof o.cfg==='object')for(k in o.cfg)if(k!=='log')cfg[k]=o.cfg[k];cfg.log=mergeLog(cfg.log,o.log);persist();BKM='Klart. '+n+(n===1?' ny dag lades':' nya dagar lades')+' till.';buildHist()}catch(e){m.textContent='Filen kunde inte läsas.'}};rd.readAsText(f)});
+}
   function buildHist(){
     initCat();
     var L=cfg.log||{},t=dnOf(new Date()),
@@ -1794,7 +1811,7 @@ FR.calf=[[100,16,100,32,100,60,100,46,100,58,100,83,100,106],[100,10,100,26,100,
     function grp(e){var g=[];(e.f||[]).forEach(function(x){if(g.indexOf(x)<0)g.push(x)});(e.ex||[]).forEach(function(x){var c=CATX[x];if(c&&g.indexOf(c.s)<0)g.push(c.s);GR.forEach(function(re,i){if(re.test(x)&&g.indexOf(i)<0)g.push(i)})});return g.sort(function(a,b){return a-b})}
     function dl(d,o){o.timeZone='UTC';return new Date(d*864e5).toLocaleDateString('sv-SE',o)}
     var ks=Object.keys(L).map(Number).filter(function(k){return k<=t}).sort(function(a,b){return a-b});
-    if(!ks.length){$('hist-body').innerHTML='<div class="hy"><div class="hy-e">Här dyker din träning upp när du har kört ditt första pass.</div></div>';return}
+    if(!ks.length){$('hist-body').innerHTML='<div class="hy"><div class="hy-e">Här dyker din träning upp när du har kört ditt första pass.</div></div>'+bkBox();bkWire();return}
     var P=Math.max(1,Math.min(70,Math.ceil((t-ks[0]+1)/30)));if(HBACK>P-1)HBACK=P-1;
     function pr(i){var e=t-30*(P-1-i);return [e-29,e]}
     if(HDAY===null||!L[HDAY])HDAY=ks[ks.length-1];
@@ -1819,16 +1836,9 @@ FR.calf=[[100,16,100,32,100,60,100,46,100,58,100,83,100,106],[100,10,100,26,100,
     h+='<div class="hx"><h3>Vilka veckodagar tränar du?</h3>'+wd.map(function(v,i){return '<div class="hx-r"><em>'+WDN[i]+'</em><u><i style="width:'+Math.round(v/mx*100)+'%"></i></u><span>'+v+'</span></div>'}).join('')+'</div>';
     var te=Object.keys(exc).sort(function(a,b){return exc[b]-exc[a]||(a<b?-1:1)}).slice(0,6);
     if(te.length){var m2=exc[te[0]];h+='<div class="hx"><h3>Dina vanligaste övningar</h3>'+te.map(function(x){return '<div class="hx-r"><em>'+x+'</em><u><i style="width:'+Math.round(exc[x]/m2*100)+'%"></i></u><span>'+exc[x]+'</span></div>'}).join('')+'</div>'}
-    h+='<div class="hx hbk"><h3>Säkerhetskopia</h3><div class="hdet-n">Din träningshistorik sparas i telefonen och finns kvar när appen uppdateras. Vill du byta telefon, eller har du använt en annan version av appen, kan du flytta historiken med en kopia.</div><div class="hbk-b"><button type="button" id="bk-out">Spara kopia</button><button type="button" id="bk-in">Läs in kopia</button></div><input type="file" id="bk-f" accept=".json,application/json" hidden><div class="hdet-n" id="bk-m"></div></div>';
+    h+=bkBox();
     $('hist-body').innerHTML=h;
-    (function(){var m=$('bk-m');m.textContent=BKM;
-      $('bk-out').addEventListener('click',function(){try{var txt=JSON.stringify({app:'dagens-pass',v:1,log:cfg.log||{}}),f=new File([txt],'traningshistorik.json',{type:'application/json'});
-        if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Träningshistorik'}).catch(function(){})}
-        else{var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='traningshistorik.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
-        m.textContent='Kopian är skapad.'}catch(e){m.textContent='Det gick inte att skapa kopian.'}});
-      $('bk-in').addEventListener('click',function(){$('bk-f').click()});
-      $('bk-f').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result),n=0,k;if(!o||!o.log)throw 0;for(k in o.log)if(!cfg.log||!cfg.log[k])n++;cfg.log=mergeLog(cfg.log,o.log);persist();BKM='Klart. '+n+(n===1?' ny dag lades':' nya dagar lades')+' till.';buildHist()}catch(e){m.textContent='Filen kunde inte läsas.'}};rd.readAsText(f)});
-    })();
+    bkWire();
     var sc=$('cscr');
     function period(){
       var r=pr(P-1-HBACK),T={n:0,s:0,kc:0,days:0},gc=[0,0,0,0,0,0],best=0,run=0,prev=-9,hd=0;
@@ -3154,7 +3164,7 @@ var WHERO=[["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwL
     (function(){var t=null,k;if(false&&!sg.msg&&!sg.dim&&(sg.t==='work'||sg.t==='warm'||sg.t==='cool')&&sg.d>=4){t='Sista övningen!';for(k=idx+1;k<segs.length;k++){var q=segs[k];if(q.t==='rbreak'){t='Paus';break}if(q.ill&&(q.t==='work'||q.t==='warm'||q.t==='cool')){t=q.ill;break}}}$('run').classList.toggle('hasnx',!!t);if(t)$('nxs').querySelector('b').textContent=t;posNx()})();
     if(nb){$('nx-l').textContent=sg.t==='prep'?'Börjar med':'Nästa övning';$('nx-n').textContent=sg.ill}
     var ce=sg.ill&&CATX[sg.ill]&&CATX[sg.ill].e;
-    $('tip').textContent=((sg.ill&&TIPS[sg.ill])||'')+((ce==='db'||ce==='kb')?' Välj en vikt som du klarar med god teknik.':(ce==='band'?' Välj ett band med lagom motstånd.':''))+exHum(sg.ill);
+    $('tip').textContent=((sg.ill&&TIPS[sg.ill])||'')+romTip(sg.ill)+((ce==='db'||ce==='kb')?' Välj en vikt som du klarar med god teknik.':(ce==='band'?' Välj ett band med lagom motstånd.':''))+exHum(sg.ill);
     $('run').classList.toggle('hasfig',!!fr);
     CURPROP=(ty&&PROPT[ty])||'';
     if(!fr)return;
@@ -3295,7 +3305,34 @@ var WHERO=[["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwL
     ['Dä här ä nyttigt för hållningen@, skrivbordet har ju dragit ihop dej.','Dra skulderbladen bakåt å ner@, långt från öronen.','Rak rygg hela vägen@, titta lite framför dej i golvet.','Lite får du bita ihop nu@, ryggen ä glad imorgon.'],
     ['Dä här ä nyttigt för bålen@, dä håller ryggen frisk.','Spänn magen som inför en puff@. Håll dä.','Andas lugnt@, å släpp int ner ländryggen.','Lite får du bita ihop nu@, bålen ä kroppens mittpunkt.'],
     ['Dä här ä nyttigt för hela kroppen@, många muskler på en gång.','Håll tempot jämnt@. Då orkar du hela tiden.','Andas på rytmen@, dä ä gratis syre.','Lite får du bita ihop nu@, dä ä ju bara en stund.']];
+  (function(){
+    var V=[['Benen klagar kanske nu, men dä ä dom som tackar dej sen.','Starka lår gör trappan till en barnlek.','Ge benen en stund till, dom orkar mer än dom säger.','Knäna ä nöjda när låren gör jobbet.','Dä här ä bensinen till promenaderna i skogen.'],
+      ['Armarna skakar lite? Dä betyder bara att dä händer nåt.','Snart ä matkassen lätt som en fjäder.','Axlarna ä glada när bröstet får vara mä.','Ner med kontroll, upp mä lite stolthet.','Hållningen tackar dej varje gång du pressar.'],
+      ['Rumpan ä igång, äntligen! Den har suttit still hela dan.','Kläm till, å känn hur baksidan vaknar.','Starka skinkor skyddar ryggen, dä ä ett bra byte.','Dä här ä gôtt för både ryggen å stolen du sitter på.','Baksidan jobbar nu, å resten av kroppen hänger mä.'],
+      ['Ryggen har burit dej hela dan, nu får du ge nåt tillbaka.','Skulderbladen ihop, så följer hållningen mä.','Rak i ryggen, då orkar du mer än du tror.','Här bygger du en rygg som tål ett helt kvällsskift.','Dra axlarna ifrån öronen, dä känns direkt.'],
+      ['Bålen håller ihop allt, å nu får den lite uppmärksamhet.','Spänn magen lagom, som när du håller in för en granne.','Stark mage, glad rygg.','Här blir kroppens mitt stadig.','En mage som jobbar syns kanske int, men du känner dä.'],
+      ['Hela kroppen ä mä, å dä känns på riktigt.','Pulsen jobbar, å du jobbar mä den.','Kroppen gillar dä här, även om dä int låter så.','Ett steg i taget, å du ä redan en bit på väg.','Dä ä bara en stund, men dä räknas.']];
+    var W=[['Pressa genom hälarna@, då jobbar låren som dä ska.','Känn hur låren spänner sej i varje centimeter.','Ner långsamt, upp mä kraft, dä ä hela hemligheten.'],
+      ['Tänk dej att du pressar bort en tung släde.','Kroppen rak, blicken lite framåt@.','Ner mä kontroll, upp som en fjäder.'],
+      ['Tänk dej att du pressar golvet ifrån dej mä klacken.','Kläm ihop i toppen@ å släpp ner långsamt.','Håll spänningen, dä ä där rumpan växer.'],
+      ['Tänk dej att du drar en tung roddbåt mot dej.','Hög bröstkorg@, lång nacke.','Dra bakåt å ner, som om skulderbladen ville ner i byxfickorna.'],
+      ['Tänk dej att magen ä en stadig stock.','Andas lugnt@ medan du spänner.','Rör dej långsamt@, å håll bålen stilla.'],
+      ['Håll jämn rytm@, dä ä dä som bär dej hela vägen.','Låt andningen leda@, resten följer mä.','Lätt i steget, stark i kroppen.']];
+    var F=[['Dä här gör benen starkare@, dä märker du på promenaden.','Knäna rakt över tårna@, så skyddar du dom.','Dom sista repetitionerna@ ä dom som räknas.'],
+      ['Dä här bygger styrka i bröst å armar@, bra för vardagen.','Axlarna ner från öronen@, å kroppen stadig.','Pressa ut luften när du pressar@, då går dä lättare.'],
+      ['Dä här gör gôtt för rumpa å höfter@, dom som sitter still hela dan.','Spänn skinkorna@ i toppen, å håll en sekund.','Tryck genom hälarna@, å känn rumpan jobba.'],
+      ['Dä här ä bra för ryggen@, speciellt om du sitter mycket.','Skulderbladen bakåt å ner@, hela vägen.','Rak nacke@, blicken lite framför dej.'],
+      ['Dä här stärker bålen@, å dä ger en frisk rygg.','Magen spänd@, ländryggen stilla.','Andas lugnt@, å håll spänningen.'],
+      ['Dä här tränar hela kroppen@, många muskler samtidigt.','Håll tempot@, å andas i rytm.','Bit ihop lite@, snart ä dä klart.']];
+    for(var i=0;i<6;i++){HUMV[i]=HUMV[i].concat(V[i]);HUMW[i]=HUMW[i].concat(W[i]);HUMF[i]=HUMF[i].concat(F[i])}
+    var D={'Planka':['Hela kroppen som en bräda, å andas lugnt.','Spänn rumpa å mage, så känns dä lättare.','Sekunderna tickar på, dä ä bara å hålla ut.'],'Knäböj':['Vikten på hälarna, bröstet upp.','Ner som om du skulle sitta, upp som en tall.'],'Utfall':['Håll balansen, dä ä halva träningen.','Lugnt ner, kraftigt upp.'],'Glutebrygga':['Pressa höfterna upp, å kläm rumpan en stund.','Ner långsamt, å upp igen.'],'Burpees':['Ner, plank, upp, hopp: en i taget.'],'Jumping jacks':['Jämn rytm, mjuk landning.'],'Höga knän':['Snabba fötter, hög blick.'],'Bergsklättrare':['Höfterna låga, knäna snabbt framåt, växla ben.','Spring på stället i plankan, å andas.'],'Sidoplanka':['Höften uppe, kroppen rak som ett streck.'],'Superman':['Lyft armar å ben lagom, nacken lång.'],'Katt och ko':['Runda å svanka ryggen i lugn takt.'],'Tåhävningar':['Upp på tå, håll en sekund, ner långsamt.']};
+    for(var k in D)HUMD[k]=(HUMD[k]||[]).concat(D[k]);
+  })();
   function dial(x){var B='(?<![A-Za-zåäöÅÄÖ])',E='(?![A-Za-zåäöÅÄÖ])';[['Det','Dä'],['det','dä'],['är','ä'],['inte','int'],['och','å'],['kör','kôr'],['de','dom']].forEach(function(p){x=x.replace(new RegExp(B+p[0]+E,'g'),p[1])});return x}
+  function romTip(n){if(!n)return '';var l=n.toLowerCase();
+    if(!/armhävning|knäböj|utfall|glutebrygga|marklyft|good morning|rodd|press|curl|tåhävning|goblet|thruster/.test(l)||/halv|paus|puls|hopp|explosiv|klapp|sving|burpee|jack|clean|sidolyft|frontlyft/.test(l))return '';
+    var slow=!/långsam|lugn|negativ|3 s|thruster|tåhävning/.test(l);
+    return ' '+(slow?'Ta hela rörelsen, sänk kontrollerat.':'Ta hela rörelsen.')}
   function exHum(n){if(!n)return '';var nm=Math.random()<.35?(cfg.name||'').trim():'',e=lc(n),es=exStats(),cnt=es.c[n]||0,c=CATX[n],sl=(c&&c.s!==undefined)?c.s:5,g=[],p=[],i,k;
     for(i=0;i<HUMX.length;i++)if(n.indexOf(HUMX[i][0])===0){g.push(HUMX[i][1]);break}
     for(k in HUMD)if(n.indexOf(k)===0)g=g.concat(HUMD[k]);
