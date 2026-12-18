@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#3f8a63">
+<link rel="manifest" href="manifest.webmanifest?v=5"><link rel="icon" type="image/png" href="icon-192.png?v=5"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=5"><meta name="theme-color" content="#3f8a63">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Styrka</title>
@@ -103,7 +103,7 @@ body.work #round,body.warm #round,body.cool #round,body.rest #round{display:none
 .hasfig .reps{display:block}
 .hasfig .tip{min-height:3.4em;font-size:.92rem}
 @media (max-height:700px){.hasfig .tip{min-height:0;font-size:.84rem;line-height:1.28}}
-#nextbox{display:none!important}
+#nx-l{display:none!important}
 #f-lab{display:none!important}
 .tickbtn{align-self:center;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:6px 14px;font:inherit;font-size:.85rem;margin-top:6px;cursor:pointer}
 #f-lab{fill:currentColor;stroke:none;font:700 10px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.03em}
@@ -1118,7 +1118,8 @@ html.touring .bubble{z-index:2100}
     <div class="seg lvl" id="seg" role="group" aria-label="Belastning"><button type="button" data-l="0">Lätt</button><button type="button" data-l="1">Medel</button><button type="button" data-l="2">Hårt</button></div>
     <div class="bar" id="bar"></div>
     <div class="pfrow"><span><b>Din grundprofil:</b> <span id="pf-cur"></span></span><button class="rsb" id="pf-edit" type="button">Ändra</button></div>
-    <div class="ldrow"><div class="ldinfo" id="ld-sub"></div><button class="rsb" id="reset-main" type="button">Återställ</button><button class="rsb" id="bt-mt" type="button">Min träning</button><button class="rsb" id="bt-hist" type="button" aria-label="Träningshistorik">Historik</button></div>
+    <div class="ldinfo" id="ld-sub"></div>
+    <div class="ldrow"><button class="rsb" id="reset-main" type="button">Återställ</button><button class="rsb" id="bt-mt" type="button">Min träning</button><button class="rsb" id="bt-hist" type="button" aria-label="Träningshistorik">Historik</button></div>
     <button class="big sec" id="bt-set" type="button" aria-expanded="false"><span class="bt">Inställningar</span><span class="bs">Pass, utrustning, sport, tider och favoriter</span></button>
     <div class="nerd" id="nerd">
       <div class="hdr"><div class="cats" id="cats" role="group" aria-label="Inställningar"><button type="button" class="cat" data-c="pass" data-tip="Välj mellan dagens pass, ett snabbpass på 5 minuter eller ett eget pass där du väljer övningarna själv. Du är kökschefen."><span class="cl">Pass</span><span class="cv" id="cs-pass"></span></button><button type="button" class="cat" data-c="eq" data-tip="Välj vilken utrustning du vill träna styrka med: egen kropp, gummiband, hantlar eller kettlebell. Alla duger, även ingen alls."><span class="cl">Utrustning</span><span class="cv" id="cs-eq"></span></button><button type="button" class="cat" data-c="sp" data-tip="Pass som är extra bra för löpning, fotboll, längdskidåkning, crossfit eller padel. Din sport, dina muskler."><span class="cl">Sport</span><span class="cv" id="cs-sp"></span></button><button type="button" class="cat" data-c="prog" data-tip="Välj ett träningsprogram på 2–52 veckor: hela kroppen, armar, överkropp eller ben. Passen blir successivt svårare, precis som livet, fast roligare."><span class="cl">Program</span><span class="cv" id="cs-prog"></span></button><button type="button" class="cat" data-c="time" data-tip="Justera hur länge du kör och vilar, hur lång paus du tar mellan varven och hur många varv du kör. Här är du chef över klockan."><span class="cl">Tider</span><span class="cv" id="cs-time"></span></button><button type="button" class="cat" data-c="fav" data-tip="Dina sparade egna pass. Visa ett pass i listan eller kör det direkt. Ett litet bibliotek med dina bästa."><span class="cl">Favoriter</span><span class="cv" id="cs-fav"></span></button></div></div>
@@ -3550,5 +3551,6 @@ var WHERO=[["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwL
   $('stop').addEventListener('click',stop);
 })();
 </script>
+<script>(function(){if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;var had=!!navigator.serviceWorker.controller,rl=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=1;location.reload()}});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})})();</script>
 </body>
 </html>
